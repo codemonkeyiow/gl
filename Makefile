@@ -1,6 +1,6 @@
 CXX      := g++
 CXXFLAGS := -Wall -Wextra -g -O0
-LDFLAGS  := -lglut -lGLU -lGL -lm
+LDFLAGS  := -lglut -lGLU -lGL -lXrandr -lX11 -lm
 
 SRC      := template.cpp
 BIN_DIR  := bin
