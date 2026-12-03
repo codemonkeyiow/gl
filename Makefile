@@ -2,7 +2,8 @@ CXX      := g++
 CXXFLAGS := -Wall -Wextra -g -O0
 LDFLAGS  := -lglut -lGLU -lGL -lXrandr -lX11 -lm
 
-SRC      := template.cpp
+SRCS     := main.cpp menu.cpp game.cpp settings.cpp window.cpp
+OBJS     := $(SRCS:.cpp=.o)
 BIN_DIR  := bin
 TARGET   := $(BIN_DIR)/template
 
@@ -13,11 +14,14 @@ all: $(TARGET)
 $(BIN_DIR):
 	mkdir -p $(BIN_DIR)
 
-$(TARGET): $(SRC) | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
+$(TARGET): $(OBJS) | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJS) $(LDFLAGS)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -rf $(BIN_DIR)
+	rm -rf $(BIN_DIR) $(OBJS)
