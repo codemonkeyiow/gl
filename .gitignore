@@ -1,1 +1,19 @@
-bin
+# Build
+bin/
+*.o
+*.a
+*.so
+*.out
+
+# Debug
+core
+vgcore.*
+
+# Tooling caches
+.cache/
+.clangd/
+compile_commands.json
+
+# Local editor / agent state
+.cursor/
+.claude/

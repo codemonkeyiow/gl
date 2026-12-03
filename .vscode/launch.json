@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "Debug template",
+      "program": "${workspaceFolder}/bin/template",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "build"
+    },
+    {
+      "type": "gdb",
+      "request": "launch",
+      "name": "Debug template (gdb)",
+      "target": "./bin/template",
+      "cwd": "${workspaceFolder}",
+      "valuesFormatting": "prettyPrinters",
+      "preLaunchTask": "build",
+      "gdbpath": "/usr/bin/gdb"
+    }
+  ]
+}

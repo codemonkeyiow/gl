@@ -1,8 +1,8 @@
 #include <GL/gl.h>
-#include <GL/glut.h>
+#include <GL/freeglut.h>
 #include <GL/glu.h>
 
-#define WINDOW_TITLE "Window Title"
+#define WINDOW_TITLE "gl-template"
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
 
@@ -25,7 +25,11 @@ static void ReshapeCallback(int width, int height) {
 }
 
 static void KeyboardCallback(unsigned char key, int x, int y) {
-
+	(void)x;
+	(void)y;
+	if (key == 27 || key == 'q' || key == 'Q') {
+		glutLeaveMainLoop();
+	}
 }
 
 static void SpecialCallback(int key, int x, int y) {
